@@ -1,0 +1,4 @@
+# Never commit ROM files: this repository is public.
+*.zip
+*.rom
+*.bin

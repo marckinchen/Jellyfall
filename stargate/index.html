@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stargate HD</title>
+<meta name="claude:search" content="A phone player for the 1981 arcade space shooter Stargate, also known as Defender II. The person picks their own ROM zip, then plays the original game with redrawn high-definition graphics, widescreen view and touch controls. Dark nebula backdrop, neon lasers, glowing alien sprites. Retro side-scrolling shoot 'em up with an HD or original graphics switch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stargate HD">
+<meta name="theme-color" content="#05060f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="screen" aria-label="Game screen"></canvas>
+
+<div id="pad" aria-hidden="true">
+  <div id="stickZone"><div id="stick"><i class="up"></i><i class="down"></i><i class="left"></i><i class="right"></i><div id="knob"></div></div></div>
+  <div id="buttons">
+    <button id="bHyper" class="act hyper" data-k="hyper" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4"/></svg><span>Hyper</span></button>
+    <button id="bBomb" class="act bomb" data-k="bomb" tabindex="-1"><svg viewBox="0 0 24 24"><circle cx="11" cy="14" r="7"/><path d="M15.5 8.5l2-2M18 3v2M22 7h-2M20.5 4.5L19 6"/></svg><span>Bomb</span></button>
+    <button id="bInviso" class="act inviso" data-k="inviso" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z" stroke-dasharray="3.5 2.6"/></svg><span>Inviso</span></button>
+    <button id="bFire" class="act fire" data-k="fire" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M2 12h13M13 6l7 6-7 6M3 8h6M3 16h6"/></svg><span>Fire</span></button>
+  </div>
+</div>
+
+<p id="tip">Turn your phone sideways for widescreen.</p>
+<button id="menuBtn" aria-label="Pause and settings"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+<button id="play">Play</button>
+
+<section id="load" class="sheet">
+  <div class="card">
+    <h1>Stargate HD</h1>
+    <p class="lead">The original 1981 game, running for real, with new graphics and touch controls.</p>
+    <label class="big" id="pick"><input type="file" id="file" multiple><span>Choose your ROM zip</span></label>
+    <p id="msg" role="status">Pick the Stargate zip from Files. It stays on this phone and is never uploaded.</p>
+  </div>
+</section>
+
+<section id="menu" class="sheet" hidden>
+  <div class="card">
+    <h2>Paused</h2>
+    <button class="big" id="resume">Resume</button>
+    <div class="row"><span>Graphics</span><div class="seg" role="group" aria-label="Graphics"><button data-gfx="hd">HD</button><button data-gfx="classic">1981</button></div></div>
+    <div class="row"><span>Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="1">On</button><button data-snd="0">Off</button></div></div>
+    <div class="row"><span>Stick side</span><div class="seg" role="group" aria-label="Stick side"><button data-side="left">Left</button><button data-side="right">Right</button></div></div>
+    <details><summary>How to play</summary>
+      <ul>
+        <li><b>Stick</b> flies the ship. Push left or right to turn and thrust that way.</li>
+        <li><b>Fire</b> shoots. Hold it to keep firing.</li>
+        <li><b>Bomb</b> destroys every enemy on screen.</li>
+        <li><b>Inviso</b> hides your ship and makes it deadly to touch while you hold it. It runs down.</li>
+        <li><b>Hyper</b> jumps somewhere random. Risky.</li>
+        <li>Catch falling humanoids and set them down. Fly into the Stargate to warp to one in danger.</li>
+        <li>For high scores, pick letters with up and down, then tap Fire.</li>
+      </ul>
+    </details>
+    <div class="row quiet"><button id="quit">End this game</button><button id="forget">Use a different ROM</button></div>
+  </div>
+</section>
+
+<script src="js/cpu6809.js"></script>
+<script src="js/cpu6808.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/romset.js"></script>
+<script src="js/art.js"></script>
+<script src="js/hd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
