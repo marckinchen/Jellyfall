@@ -97,13 +97,11 @@ function layout() {
   if (port) { y = safeTop + 52; s = Math.min(W / 224, (H - y - 176 - sb) / 256); } else { s = (H - 6 - sb * .5) / 256; y = 4; }
   x = (W - 224 * s) / 2; let dpr = Math.min(devicePixelRatio || 1, 3) * quality; const area = W * H * dpr * dpr; if (area > 3.4e6) dpr *= Math.sqrt(3.4e6 / area);
   const root = document.documentElement.style; root.setProperty('--gameEnd', y + 256 * s + 'px'); root.setProperty('--gw', 224 * s + 'px');
-  const S = s * dpr, px = Math.round(x * dpr), py = Math.round(y * dpr); hd.layout(W * dpr, H * dpr, { x: px, y: py, s: S });
-  const b = $('back').style; b.width = W + 'px'; b.height = H + 'px';
-  for (const id of ['main', 'hud']) { const c = $(id); c.style.left = (px - 6 * S) / dpr + 'px'; c.style.top = py / dpr + 'px'; c.style.width = c.width / dpr + 'px'; c.style.height = c.height / dpr + 'px'; c.style.clipPath = port ? `inset(0 ${6 * s}px)` : ''; }
+  hd.layout(W * dpr, H * dpr, { x: x * dpr, y: y * dpr, s: s * dpr });
   if (paused) paint();
 }
 addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 250));
-function paint() { hd.draw({ classic: prefs.gfx === 'classic' }); const k = hd.shake; $('stage').style.transform = k ? `translateY(${(k / Math.min(devicePixelRatio || 1, 3)).toFixed(2)}px)` : ''; }
+const paint = () => hd.draw({ classic: prefs.gfx === 'classic' });
 
 // ---------- high scores outlive the power switch ----------
 const scores = { a: 0x0B8, b: 0x100, n: 0xAA, last: '' };
@@ -133,8 +131,8 @@ async function boot(roms, fresh) {
   if (saved && saved.ram && saved.ram.length === 0xC00) m.load(saved);
   else { m.reset(); for (let f = 0; f < 240; f++) m.runFrame(true); if (top && top.length === scores.n + 3) { m.ram.set(top.slice(0, 3), scores.a); m.ram.set(top.slice(3), scores.b); } quiet(() => db.del('state')); }
   scores.last = readScores().join();
-  if (!hd) hd = createHD({ back: $('back'), main: $('main'), hud: $('hud') }, m, roms);
-  await hd.ready; body.classList.remove('loading', 'busy'); $('load').hidden = true; running = true; paused = false; layout(); paint(); prev = performance.now();
+  if (!hd) hd = createHD($('screen'), m, roms);
+  body.classList.remove('loading', 'busy'); $('load').hidden = true; running = true; paused = false; layout(); paint(); prev = performance.now();
   if (!looping) { looping = true; requestAnimationFrame(loop); }
   if (!idle()) pause();
 }
@@ -156,6 +154,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && !id
 addEventListener('pagehide', () => { if (!idle()) pause(); });
 
 sync(); window.kongDebug = { get hd() { return hd; }, get prefs() { return prefs; }, get paused() { return paused; }, pause, resume, startGame, touch, input, ladder };
+$('screen').addEventListener('webglcontextlost', e => { e.preventDefault(); if (m && !idle()) pause(); location.reload(); }); // iOS can take the graphics away in the background; the game is saved first
 quiet(() => db.get('rom')).then(r => { if (r && r.main && r.tiles && r.sound) boot(r).catch(fail); });
 if ('serviceWorker' in navigator && window.top === window && /^https?:$/.test(location.protocol)) quiet(() => navigator.serviceWorker.register('sw.js'));
 })();
