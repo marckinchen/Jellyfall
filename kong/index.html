@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Donkey Kong HD</title>
+<meta name="claude:search" content="A phone player for the 1981 arcade platform game Donkey Kong. The person picks their own ROM zip, then plays the original game with realistic 3D-rendered graphics: a furred gorilla, a construction worker in a hard hat, wooden barrels, steel girders and a golden-hour city skyline. Touch stick and one Jump button, upright or sideways, with an HD or original 1981 graphics switch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Donkey Kong HD">
+<meta name="theme-color" content="#0d0a10">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<div id="stage" aria-label="Game screen" role="img"><canvas id="back"></canvas><canvas id="main"></canvas><canvas id="hud"></canvas></div>
+
+<div id="pad" aria-hidden="true">
+  <div id="stickZone"><div id="stick"><i class="up"></i><i class="down"></i><i class="left"></i><i class="right"></i><div id="knob"></div></div></div>
+  <div id="jumpZone"><div id="jump">Jump</div></div>
+</div>
+
+<button id="menuBtn" aria-label="Pause and settings"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+<button id="play">Play</button>
+
+<section id="load" class="sheet">
+  <img class="beast" src="art/kong.webp" alt="">
+  <div class="card">
+    <h1>Donkey Kong HD</h1>
+    <p class="lead">The original 1981 arcade game, running for real, with the graphics rebuilt for 2027.</p>
+    <label class="big" id="pick"><input type="file" id="file" multiple><span>Choose your ROM zip</span></label>
+    <p id="msg" role="status">Pick the Donkey Kong zip from Files. It stays on this phone and is never uploaded.</p>
+  </div>
+</section>
+
+<section id="menu" class="sheet" hidden>
+  <div class="card">
+    <h2>Paused</h2>
+    <button class="big" id="resume">Resume</button>
+    <div class="row"><span>Graphics</span><div class="seg" role="group" aria-label="Graphics"><button data-gfx="hd">2027</button><button data-gfx="classic">1981</button></div></div>
+    <div class="row"><span>Sound</span><div class="seg" role="group" aria-label="Sound"><button data-snd="1">On</button><button data-snd="0">Off</button></div></div>
+    <div class="row"><span>Stick side</span><div class="seg" role="group" aria-label="Stick side"><button data-side="left">Left</button><button data-side="right">Right</button></div></div>
+    <details><summary>How to play</summary>
+      <ul>
+        <li><b>Stick</b> runs and climbs. Push up or down near a ladder and he steps onto it.</li>
+        <li><b>Jump</b> clears barrels and gaps. On ladders it does nothing.</li>
+        <li>Grab a hammer to smash things. You can't climb or jump while you hold it.</li>
+        <li>On the blue rivet stage, run over every rivet to bring the tower down.</li>
+        <li>Tap Jump during the opening climb to skip it.</li>
+        <li>For a high score, move with the stick and choose letters with Jump.</li>
+      </ul>
+    </details>
+    <details><summary>Credits</summary>
+      <p>Characters are built on MakeHuman body models. Dress: “F_Dress_03” by Mindfront, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured.</p><p>An unofficial fan player. Donkey Kong belongs to Nintendo, which has nothing to do with this page. No game ROM is included.</p>
+    </details>
+    <div class="row quiet"><button id="quit">End this game</button><button id="forget">Use a different ROM</button></div>
+  </div>
+</section>
+
+<script src="js/z80.js"></script>
+<script src="js/i8035.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/romset.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/hd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
