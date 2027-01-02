@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lanternlight Solitaire</title>
+<meta name="claude:search" content="A Klondike solitaire card game played over a moonlit lake. Cards sent home release glowing paper lanterns, plays without pausing build a scoring chain, and a Journey mode moves through eight painted skies while the player collects charms that bend the rules. Also has a daily deal and classic draw-one or draw-three patience. Jewel suits, gold foil cards, unlockable decks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lanternlight">
+<meta name="theme-color" content="#0b0a1e">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<canvas id="gl" aria-label="Solitaire table"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<div id="probe" aria-hidden="true"></div>
+
+<header id="top">
+  <button id="menuB" class="ico" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button>
+  <div id="score"><b id="pts">0</b><span id="where"></span></div>
+  <div id="side"></div>
+</header>
+<button id="coins" aria-label="Your charms"></button>
+
+<footer id="bot">
+  <div id="tools">
+    <button id="undoB" class="ico" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h9.5a5.5 5.5 0 0 1 0 11H11"/></svg><i></i></button>
+    <button id="hintB" class="ico" aria-label="Hint"><svg viewBox="0 0 24 24"><path d="M12 2.5v2M4.6 6l1.5 1.3M19.4 6l-1.5 1.3M9 15.5c-1.8-1-3-2.6-3-4.7a6 6 0 0 1 12 0c0 2.100-1.200 3.700-3 4.700V18H9zM10 21h4"/></svg><i></i></button>
+  </div>
+  <div id="chain" aria-live="off"><b></b><div id="pips"></div></div>
+  <button id="goal"><u></u><span></span></button>
+</footer>
+
+<section id="homeS" class="sheet open">
+  <div class="title"><h1>Lanternlight</h1><p>Solitaire</p></div>
+  <nav>
+    <button id="goJ" class="main"><b>Journey</b><span></span></button>
+    <div class="two">
+      <button id="goD" class="sub"><b>Daily deal</b><span></span></button>
+      <button id="goC" class="sub"><b>Classic</b><span></span></button>
+    </div>
+    <button id="goK" class="line"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.700 6.200.7-4.600 4.200 1.300 6.100L12 16.600l-5.500 3.100 1.300-6.100L3.200 9.400l6.200-.7z"/></svg><span></span></button>
+  </nav>
+</section>
+
+<section id="pickS" class="sheet"><div class="panel wide"><h2></h2><p class="lead"></p><div id="cards"></div><button id="take" class="main" disabled><b>Choose a charm</b></button></div></section>
+<section id="overS" class="sheet"><div class="panel"><h2></h2><p class="lead"></p><div id="big"></div><dl id="facts"></dl><div id="star"><div><u></u></div><span></span></div><div class="stack" id="overB"></div></div></section>
+<section id="menuS" class="sheet"><div class="panel">
+  <h2></h2>
+  <div class="stack" id="menuBtns"></div>
+  <div class="row"><span>Sound</span><div class="seg" data-set="sound"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="row"><span>Music</span><div class="seg" data-set="music"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="row"><span>Deck side</span><div class="seg" data-set="left"><button data-v="1">Left</button><button data-v="0">Right</button></div></div>
+  <details><summary>How to play</summary>
+    <ul>
+      <li>Build each suit from ace to king at the top. On the table, stack cards downward in alternating colors. Only kings start an empty column.</li>
+      <li>Tap a card to send it to its best place, or drag it where you want it. Tap the deck to draw.</li>
+      <li><b>Chains.</b> Turning over a card, playing from the deck or sending a card home each add one to your chain, and every play scores that many times over. Draw three times without a play and the chain goes out.</li>
+      <li><b>Journey.</b> Reach the goal and you can travel to the next sky, or stay and clear the table for more stars and better charms. You get two trips through the deck. Up to the eighth sky, clearing the table always counts as reaching the goal.</li>
+      <li><b>Charms</b> last for the whole journey. Tap them during a deal to read them.</li>
+      <li>Every deal starts out winnable.</li>
+    </ul>
+  </details>
+  <claude-share hidden><button class="quiet">Share this game</button></claude-share>
+</div></section>
+<section id="classicS" class="sheet"><div class="panel">
+  <h2>Classic</h2><p class="lead">No limits on undo, hints or trips through the deck.</p>
+  <div class="row"><span>Draw</span><div class="seg" data-set="draw"><button data-v="1">One card</button><button data-v="3">Three cards</button></div></div>
+  <dl id="cstats"></dl>
+  <div class="stack"><button class="main" id="cGo"><b>Deal</b></button><button class="quiet" data-close>Back</button></div>
+</div></section>
+<section id="deckS" class="sheet low"><div class="panel">
+  <h2>Decks</h2><p class="lead" id="deckL"></p><div id="decks"></div><button class="main" data-close><b>Done</b></button>
+</div></section>
+<section id="charmS" class="sheet"><div class="panel"><h2>Your charms</h2><div id="clist"></div><button class="main" data-close><b>Back to the table</b></button></div></section>
+<p id="fail" hidden>This game needs WebGL 2, which this browser doesn't offer. It works in current Safari, Chrome, Edge and Firefox.</p>
+
+<script src="js/rules.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/deals.js"></script>
+<script src="js/art.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
